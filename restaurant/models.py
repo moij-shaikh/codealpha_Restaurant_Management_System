@@ -11,7 +11,6 @@ class MenuItem(models.Model):
 class Table(models.Model):
     table_number = models.IntegerField(unique=True)
     capacity = models.IntegerField()
-    is_booked = models.BooleanField(default=False)
 
 
 class Order(models.Model):
@@ -24,7 +23,7 @@ class Order(models.Model):
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
     menu_item = models.ForeignKey(MenuItem, on_delete=models.CASCADE)
-    quantity = models.IntegerField()
+    quantity = models.PositiveIntegerField()
 
 
 class Reservation(models.Model):
@@ -34,6 +33,8 @@ class Reservation(models.Model):
 
 
 class Inventory(models.Model):
-    item_name = models.CharField(max_length=100)
+    menu_item = models.OneToOneField(
+            MenuItem,
+            on_delete=models.CASCADE
+        )
     quantity = models.IntegerField()
-    price = models.DecimalField(max_digits=8, decimal_places=2)
